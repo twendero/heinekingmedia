@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSO Pitch – Heineking Media | Deep Dive Vorbereitung</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #003366;
+    --primary-light: #004d99;
+    --accent: #E8820C;
+    --accent-light: #FFA040;
+    --bg: #F5F7FA;
+    --bg-card: #FFFFFF;
+    --text: #1A1A2E;
+    --text-muted: #5A6478;
+    --border: #DDE3EE;
+    --success: #0A7D4B;
+    --highlight: #EEF4FF;
+    --highlight-accent: #FFF5E9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  /* HEADER */
+  .doc-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 48px 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .doc-header::before {
+    content: '';
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .doc-header::after {
+    content: '';
+    position: absolute;
+    right: 60px; bottom: -100px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(232,130,12,0.2);
+  }
+  .doc-header .label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 12px;
+  }
+  .doc-header h1 {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .doc-header .subtitle {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 28px;
+  }
+  .meta-row {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .meta-item .ml { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; }
+  .meta-item .mv { font-size: 14px; font-weight: 600; color: #fff; }
+  /* NAV */
+  .toc-nav {
+    background: var(--primary-light);
+    padding: 16px 60px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .toc-nav a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .toc-nav a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+  /* MAIN */
+  .main { max-width: 960px; margin: 0 auto; padding: 48px 40px 80px; }
+  /* CHAPTER */
+  .chapter {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 44px 48px;
+    margin-bottom: 32px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    border: 1px solid var(--border);
+  }
+  .chapter-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--border);
+  }
+  .chapter-num {
+    background: var(--primary);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-top: 4px;
+  }
+  .chapter-title { font-size: 24px; font-weight: 700; color: var(--primary); line-height: 1.3; }
+  .chapter-intro { font-size: 15px; color: var(--text-muted); margin-top: 6px; }
+  h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 28px 0 12px;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent);
+  }
+  h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 20px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  p { margin-bottom: 14px; }
+  ul, ol { margin: 10px 0 16px 20px; }
+  li { margin-bottom: 6px; }
+  strong { color: var(--primary); }
+  /* BOXES */
+  .box {
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  .box-blue { background: var(--highlight); border-left: 4px solid var(--primary); }
+  .box-orange { background: var(--highlight-accent); border-left: 4px solid var(--accent); }
+  .box-green { background: #EEF9F3; border-left: 4px solid var(--success); }
+  .box-title { font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .box-blue .box-title { color: var(--primary); }
+  .box-orange .box-title { color: var(--accent); }
+  .box-green .box-title { color: var(--success); }
+  /* STATS */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .stat-card {
+    background: var(--highlight);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid #D0DCEF;
+  }
+  .stat-value { font-size: 28px; font-weight: 800; color: var(--primary); line-height: 1; }
+  .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 6px; font-weight: 500; }
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { background: var(--primary); color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; font-size: 13px; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--bg); }
+  /* TIMELINE */
+  .timeline { margin: 20px 0; }
+  .tl-item { display: flex; gap: 20px; margin-bottom: 20px; }
+  .tl-dot { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+  .tl-dot.orange { background: var(--accent); }
+  .tl-content { flex: 1; padding-top: 6px; }
+  .tl-content strong { display: block; margin-bottom: 4px; }
+  /* TAG */
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; margin: 2px 3px; }
+  .tag-blue { background: var(--highlight); color: var(--primary); }
+  .tag-orange { background: var(--highlight-accent); color: var(--accent); }
+  .tag-green { background: #EEF9F3; color: var(--success); }
+  /* COLUMNS */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 16px 0; }
+  .cols-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .col-card { background: var(--bg); border-radius: 8px; padding: 18px; border: 1px solid var(--border); }
+  .col-card h4 { margin-top: 0; color: var(--primary); }
+  /* SEPARATOR */
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  /* FOOTER */
+  .doc-footer { text-align: center; color: var(--text-muted); font-size: 12px; padding: 32px; }
+  /* CHECKLIST */
+  .checklist li { list-style: none; margin-left: -20px; padding-left: 28px; position: relative; }
+  .checklist li::before { content: '✓'; position: absolute; left: 0; color: var(--success); font-weight: 700; }
+  /* WARN */
+  .warn li::before { content: '!'; color: var(--accent); }
+  @media (max-width: 700px) {
+    .doc-header { padding: 32px 24px; }
+    .toc-nav { padding: 12px 24px; }
+    .main { padding: 24px 16px; }
+    .chapter { padding: 28px 22px; }
+    .cols, .cols-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="doc-header">
+  <div class="label">Vertraulich · Interne Vorbereitung</div>
+  <h1>CSO Educational Technology<br>Heineking Media GmbH</h1>
+  <div class="subtitle">Deep-Dive-Vorbereitung für den Pitch-Call am 20. April 2026</div>
+  <div class="meta-row">
+    <div class="meta-item"><span class="ml">Position</span><span class="mv">Interim CSO EdTech</span></div>
+    <div class="meta-item"><span class="ml">Dauer</span><span class="mv">9 Monate · Start 20.04.2026</span></div>
+    <div class="meta-item"><span class="ml">Gesprächspartner</span><span class="mv">GF + Private Equity</span></div>
+    <div class="meta-item"><span class="ml">Pitchzeit</span><span class="mv">60 Min. (15–20 Min. Präsentation)</span></div>
+    <div class="meta-item"><span class="ml">Standort</span><span class="mv">Hannover</span></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="toc-nav">
+  <a href="#k1">1 · Unternehmensanalyse</a>
+  <a href="#k2">2 · Markt & Digitalpakt</a>
+  <a href="#k3">3 · Vertriebsstrategie</a>
+  <a href="#k4">4 · Go-to-Market</a>
+  <a href="#k5">5 · Transformation</a>
+  <a href="#k6">6 · Organisation</a>
+  <a href="#k7">7 · PE-Value-Creation</a>
+  <a href="#k8">8 · Qualifikation & Passung</a>
+</nav>
+
+<div class="main">
+
+<!-- ===== KAPITEL 1 ===== -->
+<div class="chapter" id="k1">
+  <div class="chapter-header">
+    <div class="chapter-num">01</div>
+    <div>
+      <div class="chapter-title">Unternehmensanalyse Heineking Media</div>
+      <div class="chapter-intro">Geschäftsmodell, Marktposition, Partnerökosystem und strategische Ausgangslage aus PE-Sicht</div>
+    </div>
+  </div>
+
+  <h3>Geschäftsmodell heute</h3>
+  <p>Heineking Media ist primär als <strong>Hardware-getriebener Anbieter</strong> im deutschen EdTech- und Digital-Signage-Segment positioniert. Das Kernportfolio umfasst drei Produktkategorien: das <strong>Digitale Schwarze Brett®</strong> als Flaggschiff-Produkt für Schulen und Behörden, <strong>digitale Whiteboards/interaktive Tafeln</strong> als Ersatz für analoge Schultafeln, sowie <strong>Digital-Signage-Systeme</strong> für interne und externe Kommunikation in Unternehmen und öffentlichen Einrichtungen.</p>
+
+  <p>Das Geschäftsmodell ist heute noch stark transaktionsbasiert: Umsätze entstehen primär durch den Verkauf von Hardware-Einheiten und Dienstleistungen rund um Implementierung und Support. Softwareanteile – Lizenzen, Abonnements, Updates – spielen bislang eine untergeordnete Rolle. Genau hier liegt die zentrale strategische Schwachstelle und gleichzeitig das größte Wertschöpfungspotenzial.</p>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-value">22.000</div><div class="stat-label">Kunden deutschlandweit</div></div>
+    <div class="stat-card"><div class="stat-value">44.000</div><div class="stat-label">Aktive Displays</div></div>
+    <div class="stat-card"><div class="stat-value">1,5 Mio.</div><div class="stat-label">Tägliche Nutzer</div></div>
+    <div class="stat-card"><div class="stat-value">70+</div><div class="stat-label">Mitarbeitende</div></div>
+  </div>
+
+  <h3>Kundenbasis & Marktposition</h3>
+  <p>Mit 22.000 Kunden und 44.000 aktiven Displays ist Heineking Media <strong>Marktführer im deutschen Digital-Signage-Segment für Bildung und Behörden</strong>. Diese Kundenbasis ist ein strategisches Asset ersten Ranges: Sie bietet eine sofort adressierbare Basis für Software-Upgrades, Cross-Selling und die Einführung wiederkehrender Umsatzmodelle.</p>
+
+  <p>Die 1,5 Millionen täglichen Nutzer unterstreichen die operative Relevanz der Plattform. Jede Schule, jeder Schulträger, jede Behörde, die täglich auf Heineking-Displays angewiesen ist, ist ein potenzieller Subscriber für eine Software-Plattform. Die Bindungswirkung ist stark – ein Wechsel des Digital-Signage-Anbieters ist mit erheblichem Aufwand verbunden (Neu-Ausschreibung, Migration, Schulung).</p>
+
+  <div class="box box-blue">
+    <div class="box-title">Strategische Erkenntnis: Kundenbindung als Hebel</div>
+    Die hohe operative Abhängigkeit der Kunden von Heineking-Lösungen ist eine Wechselbarriere – aber nur dann ein nachhaltiger Vorteil, wenn sie aktiv in Subscription-Umsatz umgewandelt wird. Kunden, die nur Hardware kaufen, sind bei jedem neuen Kaufzyklus potenziell wechselgefährdet. Kunden im Software-Abonnement sind es strukturell nicht.
+  </div>
+
+  <h3>Partnerökosystem</h3>
+  <p>Die Partnerschaften mit <strong>Samsung, Logitech und Sony</strong> sind strategisch bedeutsam – sie sichern Hardware-Qualität, Lieferkettenstabilität und Markenpräsenz. Gleichzeitig bergen sie eine Abhängigkeit: Wenn Samsung, Google (Jamboard-Nachfolger) oder Microsoft (Surface Hub) eigene Software-Plattformen für Bildung ausbauen, wird der Hardware-Vorteil von Heineking weiter erodieren.</p>
+
+  <div class="cols">
+    <div class="col-card">
+      <h4>Samsung</h4>
+      <p>Primärer Display-Partner. Samsung Interactive Displays sind im Schulmarkt etabliert. Partnerschaft sichert Zugang zu Hardware-Roadmap und Vermarktungsunterstützung.</p>
+    </div>
+    <div class="col-card">
+      <h4>Logitech / Sony</h4>
+      <p>Ergänzende Peripherie (Webcams, Konferenztechnik, Audio). Relevant für Heineking-Lösungen im Unternehmensbereich und für hybride Lernumgebungen.</p>
+    </div>
+  </div>
+
+  <h3>Strategische Ausgangslage aus PE-Sicht</h3>
+  <p>Aus Private-Equity-Perspektive ist Heineking Media ein <strong>klassisches Hardware/Services-Unternehmen mit hohem SaaS-Transformationspotenzial</strong>. PE-Investoren bewerten Software-Unternehmen mit wiederkehrenden Umsätzen typischerweise mit 5–10× ARR, während vergleichbare Hardware-Anbieter bei 1–2× Umsatz gehandelt werden. Die strategische Agenda ist damit klar: Jeder Euro, der vom Einmalumsatz in ARR verschoben wird, steigert den Unternehmenswert überproportional.</p>
+
+  <table>
+    <thead><tr><th>Dimension</th><th>Heute (Hypothese)</th><th>Ziel nach 9 Monaten</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue-Mix</td><td>~80–90% Hardware/Projekt, ~10–20% Software/Service</td><td>~60–70% Hardware, ~30–40% wiederkehrend</td></tr>
+      <tr><td>Vertriebsstruktur</td><td>Reaktiver Direktvertrieb, Handelspartner</td><td>Multi-Channel mit Bid-Management, Carrier, Direct Touch</td></tr>
+      <tr><td>Produktpositionierung</td><td>Hardware-Anbieter</td><td>EdTech-Softwareplattform mit Hardware-Option</td></tr>
+      <tr><td>Kundenbindung</td><td>Transaktional</td><td>Subscription-basiert, hoher NPS</td></tr>
+      <tr><td>Marktpräsenz</td><td>Reaktiv (Ausschreibungen)</td><td>Proaktiv (Digitalpakt-Positionierung, KOL, Messen)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Identifizierte Schwachstellen und Chancen</h3>
+  <div class="cols">
+    <div class="col-card">
+      <h4>Schwachstellen</h4>
+      <ul class="checklist warn">
+        <li>Hoher Anteil transaktionaler Umsätze – kein stabiles ARR-Fundament</li>
+        <li>Hardware-USP erodiert durch Standardisierung (Android, Google, Microsoft)</li>
+        <li>Fehlende Bid-Management-Struktur für öffentliche Ausschreibungen</li>
+        <li>Schulträger und Länder noch nicht als strategische Multiplikatoren entwickelt</li>
+        <li>Kein systematischer Kundenfeedback-Loop in der Produktentwicklung</li>
+      </ul>
+    </div>
+    <div class="col-card">
+      <h4>Chancen</h4>
+      <ul class="checklist">
+        <li>22.000 Kunden = sofortige Upgrade-Basis für Software-Subscriptions</li>
+        <li>Digitalpakt 2.0 treibt neue Nachfrage nach digitalen Schullösungen</li>
+        <li>Lehramtsstudierende als frühzeitige Markenbotschafter ansprechbar</li>
+        <li>KOL-Netzwerk im Bildungsbereich noch nicht systematisch aufgebaut</li>
+        <li>Schulträger-Partnerschaften skalieren Reichweite drastisch</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== KAPITEL 2 ===== -->
+<div class="chapter" id="k2">
+  <div class="chapter-header">
+    <div class="chapter-num">02</div>
+    <div>
+      <div class="chapter-title">Marktumfeld & Digitalpakt</div>
+      <div class="chapter-intro">Fördermechanismen, Beschaffungsprozesse, Wettbewerb und konkrete Marktchancen</div>
+    </div>
+  </div>
+
+  <h3>Digitalpakt Schule 1.0 – Rückblick und Lehren</h3>
+  <p>Der Digitalpakt Schule 1.0 (2019–2024) stellte <strong>5 Milliarden Euro</strong> bereit, um Schulen in Deutschland mit digitaler Infrastruktur auszustatten. Die Mittel wurden über die Länder an die Schulträger weitergegeben, die als eigentliche Beschaffer fungierten. Das Programm war epochal – aber in der Umsetzung ernüchternd: Ein erheblicher Teil der Mittel wurde bis zum Ende der Laufzeit nicht oder nur verzögert abgerufen.</p>
+
+  <div class="box box-orange">
+    <div class="box-title">Kernerkenntnis aus Digitalpakt 1.0</div>
+    Die größte Bottleneck war nicht die Verfügbarkeit von Fördermitteln, sondern die administrative Kapazität der Schulträger: Ausschreibungspflichten, Nachweisdokumentation und komplexe IT-Konzepte überforderten viele kommunale Einrichtungen. Anbieter, die Schulträgern aktiv bei der Antragstellung und Ausschreibungsgestaltung halfen, hatten entscheidende Wettbewerbsvorteile.
+  </div>
+
+  <h3>Digitalpakt 2.0 – Aktueller Stand und Schwerpunkte</h3>
+  <p>Der Digitalpakt 2.0 setzt die Förderlogik fort, mit stärkerer Betonung auf <strong>Software, digitale Bildungsinhalte und Plattformlösungen</strong> statt reiner Hardware-Infrastruktur. Damit verschiebt sich der Markt genau in die strategische Richtung, in die Heineking Media transformieren muss.</p>
+
+  <div class="cols-3">
+    <div class="col-card">
+      <h4>Förderschwerpunkte</h4>
+      <ul>
+        <li>Digitale Lernplattformen</li>
+        <li>Schulverwaltungssoftware</li>
+        <li>Interaktive Lehr-/Lernmittel</li>
+        <li>Lehrerfortbildung digital</li>
+        <li>Cybersicherheit in Schulen</li>
+      </ul>
+    </div>
+    <div class="col-card">
+      <h4>Akteure & Entscheider</h4>
+      <ul>
+        <li>Kultusministerien (Länder)</li>
+        <li>Schulträger (Kommunen, Landkreise)</li>
+        <li>Schulleitungen (operative Ebene)</li>
+        <li>Beschaffungsämter (Ausschreibung)</li>
+        <li>IT-Dienstleister der Länder</li>
+      </ul>
+    </div>
+    <div class="col-card">
+      <h4>Chancen für Heineking</h4>
+      <ul>
+        <li>Software-Lizenzen förderfähig</li>
+        <li>Bestandskunden: Upgrade-Pfad</li>
+        <li>Rahmenverträge als Hebel</li>
+        <li>Schulträger als Multiplikator</li>
+        <li>Positionierung als Plattform</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Beschaffungsprozesse im Schulbereich</h3>
+  <p>Der deutsche Schulmarkt folgt klaren Beschaffungsregeln, die für Außenstehende komplex wirken – für Insider aber steuerbare, vorhersehbare Strukturen bieten.</p>
+
+  <table>
+    <thead><tr><th>Schwellenwert</th><th>Verfahren</th><th>Relevanz für Heineking</th></tr></thead>
+    <tbody>
+      <tr><td>&lt; 1.000 €</td><td>Direktkauf (Direktauftrag)</td><td>Zubehör, Kleinsoftware</td></tr>
+      <tr><td>1.000 – 25.000 €</td><td>Direktvergabe (3 Angebote)</td><td>Einzel-Display, Einstiegslizenz</td></tr>
+      <tr><td>25.000 – 215.000 €</td><td>Beschränkte Ausschreibung / UVgO</td><td>Mehrzimmer-Ausstattung, Schullizenzen</td></tr>
+      <tr><td>&gt; 215.000 €</td><td>EU-weite Ausschreibung (VgV)</td><td>Schulträger-weite Projekte, Kreisprojekte</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box box-blue">
+    <div class="box-title">Strategisch entscheidend: Rahmenverträge</div>
+    Rahmenverträge mit Landesbeschaffungsstellen (BITBW Baden-Württemberg, Komm.ONE, Dataport Norddeutschland, ITZBund) ermöglichen es Schulträgern, ohne eigene Ausschreibung zu beschaffen. Wer in einem Rahmenvertrag gelistet ist, hat strukturellen Zugang zu tausenden potenzieller Kunden – ohne jedes Mal neu auszuschreiben. Der Aufbau und die Pflege dieser Rahmenvertragsposition ist eine der wichtigsten strategischen Maßnahmen für die ersten 90 Tage.
+  </div>
+
+  <h3>Wettbewerbsumfeld</h3>
+  <table>
+    <thead><tr><th>Wettbewerber</th><th>Positionierung</th><th>Stärke</th><th>Schwäche vs. Heineking</th></tr></thead>
+    <tbody>
+      <tr><td>ScreenCloud / Yodeck</td><td>Cloud-basiertes Digital Signage</td><td>SaaS-first, international</td><td>Kein EdTech-Fokus, kein DE-Support</td></tr>
+      <tr><td>Signagefire</td><td>DE-Digital Signage</td><td>Günstiger Einstieg</td><td>Kleinere Kundenbasis, weniger Features</td></tr>
+      <tr><td>Google Workspace for Edu</td><td>Plattform-Ökosystem</td><td>Massive Marktdurchdringung</td><td>Kein Fokus auf Digital Signage/DSB</td></tr>
+      <tr><td>Microsoft Education</td><td>Plattform-Ökosystem</td><td>Teams/Surface-Integration</td><td>Kein dediziertes DSB-Produkt</td></tr>
+      <tr><td>Noris Network / regionale IT</td><td>Managed Services Schule</td><td>Lokale Behördennähe</td><td>Kein Hardware/Software-Produkt</td></tr>
+      <tr><td>Jamf / Mobile Device Mgmt</td><td>Gerätemanagement</td><td>IT-Verwaltung</td><td>Kein Content/Signage-Fokus</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box box-green">
+    <div class="box-title">Heineking-Vorteil im Wettbewerb</div>
+    Das Digitale Schwarze Brett® ist eine etablierte Marke mit 22.000 Kunden – kein Wettbewerber ist im deutschen Schulmarkt so tief verankert. Dieser Vorteil ist jedoch nicht dauerhaft, wenn er nicht durch Software-Bindung und überlegene Plattformfunktionen abgesichert wird.
+  </div>
+
+  <h3>Marktchancen durch Digitalpakt 2.0</h3>
+  <p>Zwei konkrete Szenarien mit direkter Relevanz für Heineking:</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot">A</div>
+      <div class="tl-content">
+        <strong>Szenario 1: Upgrade-Welle bestehender Kunden</strong>
+        22.000 Bestandskunden besitzen Hardware. Durch Digitalpakt 2.0 können Schulträger Software-Upgrades fördern lassen. Eine aktive Upgrade-Kampagne mit klarem Förderweg-Argument ("Mit Digitalpakt 2.0 finanziert") kann kurzfristig signifikante ARR-Volumina erzeugen.
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">B</div>
+      <div class="tl-content">
+        <strong>Szenario 2: Neukundengewinnung über Schulträger-Partnerschaften</strong>
+        Schulträger mit 50–500 Schulen sind ideale Multiplier: Ein Rahmenvertrag mit einem Landkreis kann 80–150 Schulen in einem Schritt erschließen. Positionierung als "Preferred Vendor" bei Schulträgern, die Digitalpakt 2.0-Mittel abrufen.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== KAPITEL 3 ===== -->
+<div class="chapter" id="k3">
+  <div class="chapter-header">
+    <div class="chapter-num">03</div>
+    <div>
+      <div class="chapter-title">Vertriebsstrategie</div>
+      <div class="chapter-intro">Multi-Channel-Architektur, Bid Management, KPI-Framework und 90-Tage-Maßnahmenplan</div>
+    </div>
+  </div>
+
+  <h3>Status quo und Handlungsbedarf</h3>
+  <p>Auf Basis der Stellenbeschreibung lässt sich der Ist-Zustand des Vertriebs wie folgt einschätzen: Es existiert eine Vertriebsstruktur, die historisch gewachsen ist und auf reaktivem Direktvertrieb sowie Handelspartner-Beziehungen basiert. <strong>Ausschreibungsmanagement ist noch nicht systematisiert</strong>, Channel-KPIs fehlen oder sind nicht konsequent etabliert, und die Schulträger-Dimension ist noch nicht als eigenständiger strategischer Kanal strukturiert.</p>
+
+  <div class="box box-orange">
+    <div class="box-title">Kritischer Handlungsbedarf</div>
+    Im öffentlichen Markt entscheiden Ausschreibungen über Großaufträge. Wer kein professionelles Bid Management betreibt, verliert systematisch gegen Wettbewerber, die Ausschreibungstexte beeinflussen, Referenzen gezielt platzieren und Angebote taktisch kalkulieren. Dies ist der dringlichste strukturelle Aufbau in den ersten 60 Tagen.
+  </div>
+
+  <h3>Zielmarktsegmentierung</h3>
+  <table>
+    <thead><tr><th>Segment</th><th>Größe (DE)</th><th>Entscheider</th><th>Vertriebsansatz</th><th>Priorität</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Schulträger</strong></td><td>~5.500 Kommunen/Kreise</td><td>IT-Leiter, Bildungsamt</td><td>Carrier-Abteilung, Rahmenverträge</td><td><span class="tag tag-orange">Sehr hoch</span></td></tr>
+      <tr><td><strong>Schulen direkt</strong></td><td>~34.000 allgem. Schulen</td><td>Schulleitung, IT</td><td>Direct Touch, Referenzen, KOL</td><td><span class="tag tag-blue">Hoch</span></td></tr>
+      <tr><td><strong>Universitäten</strong></td><td>~400 Hochschulen</td><td>Verwaltung, CIO</td><td>Direct Touch, Messen</td><td><span class="tag tag-blue">Hoch</span></td></tr>
+      <tr><td><strong>Behörden</strong></td><td>Bund, Länder, Kommunen</td><td>Beschaffungsamt</td><td>Rahmenverträge, Bundes-IT</td><td><span class="tag tag-blue">Mittel-Hoch</span></td></tr>
+      <tr><td><strong>Unternehmen</strong></td><td>Mittelstand, Konzerne</td><td>HR, IT, Marketing</td><td>Distributoren, Fachhändler</td><td><span class="tag tag-green">Mittel</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Multi-Channel-Architektur</h3>
+  <div class="cols-3">
+    <div class="col-card">
+      <h4>Direktvertrieb (Direct Touch)</h4>
+      <p>Eigenes Vertriebsteam für Großkunden: Schulträger mit 100+ Schulen, Universitäten, Landesbehörden. Persönliche Beziehungen, individuelle Angebote, Executive-Level-Kontakte.</p>
+      <ul><li>Key Account Manager (2–3 MA)</li><li>Executive Selling (CSO direkt)</li><li>Referenzbesuche, Demo-Tage</li></ul>
+    </div>
+    <div class="col-card">
+      <h4>Partner-Kanal</h4>
+      <p>Fachhändler, AV-Systemintegratoren, IT-Systemhäuser: Sie haben lokale Kundennähe, kennen die Ausschreibungslandschaft und erreichen den Mittelmarkt.</p>
+      <ul><li>Partner-Zertifizierung & Training</li><li>Gemeinsame Bid-Strategie</li><li>Co-Marketing-Budgets</li></ul>
+    </div>
+    <div class="col-card">
+      <h4>Carrier-Abteilung</h4>
+      <p>Schulträger als eigene Vertriebseinheit: Schulträger beschaffen für alle ihre Schulen zentral. Ein gewonnener Schulträger-Rahmenvertrag = 50–300 Schulen ohne Einzelverkauf.</p>
+      <ul><li>Schulträger-Relationship-Manager</li><li>Ausschreibungs-Begleitung</li><li>Förderantrag-Unterstützung</li></ul>
+    </div>
+  </div>
+
+  <h3>Ausschreibungsmanagement (Bid Management)</h3>
+  <p>Professionelles Bid Management ist im öffentlichen Markt ein struktureller Wettbewerbsvorteil. Folgende Elemente sind aufzubauen:</p>
+
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot">1</div><div class="tl-content"><strong>Ausschreibungsradar</strong> – Systematische Beobachtung öffentlicher Vergabeplattformen (DTVP, Vergabe24, TED Europe). Frühwarnsystem, das relevante Ausschreibungen 6–12 Wochen vor Deadline identifiziert.</div></div>
+    <div class="tl-item"><div class="tl-dot">2</div><div class="tl-content"><strong>Bid/No-Bid-Entscheidung</strong> – Klare Kriterien: Volumen, Gewinnwahrscheinlichkeit, strategische Relevanz, Ressourcenaufwand. Keine Bewerbung auf jede Ausschreibung.</div></div>
+    <div class="tl-item"><div class="tl-dot">3</div><div class="tl-content"><strong>Angebotsqualität</strong> – Standardisierte, professionelle Angebotstemplates. Referenzen, technische Leistungsbeschreibungen, Preisstrategien (Skonto, Rahmenvertrag-Kondition).</div></div>
+    <div class="tl-item"><div class="tl-dot">4</div><div class="tl-content"><strong>Market Shaping</strong> – Aktive Beeinflussung von Leistungsverzeichnissen: Beratung von Schulträgern vor der Ausschreibung, sodass die Anforderungen zu Heineking-Stärken passen (EVB-IT-konforme Formulierungen).</div></div>
+    <div class="tl-item"><div class="tl-dot">5</div><div class="tl-content"><strong>Gewinn-/Verlustanalyse</strong> – Systematische Nachbereitung: Warum gewonnen? Warum verloren? Preis, Referenz, Leistungsumfang? Lernloop für nächste Gebote.</div></div>
+  </div>
+
+  <h3>KPI-Framework Vertrieb</h3>
+  <table>
+    <thead><tr><th>KPI</th><th>Definition</th><th>Zielwert (9 Monate)</th></tr></thead>
+    <tbody>
+      <tr><td>Pipeline-Volumen</td><td>Summe qualifizierter Opportunities (weighted)</td><td>3× Quartalsziel</td></tr>
+      <tr><td>Win Rate (Ausschreibungen)</td><td>Gewonnene / teilgenommene Ausschreibungen</td><td>&gt; 35%</td></tr>
+      <tr><td>Win Rate (Direktvertrieb)</td><td>Gewonnene / qualifizierte Angebote</td><td>&gt; 45%</td></tr>
+      <tr><td>ARR-Contribution</td><td>Neuverträge mit wiederkehrendem Anteil</td><td>+30% zum Start-ARR</td></tr>
+      <tr><td>CAC</td><td>Kosten je gewonnenen Neukunden</td><td>Segment-spezifisch definieren</td></tr>
+      <tr><td>LTV / CAC-Ratio</td><td>Kundenwert vs. Akquisitionskosten</td><td>&gt; 4:1</td></tr>
+      <tr><td>Channel-Mix</td><td>Umsatzanteil Direkt / Partner / Carrier</td><td>40 / 35 / 25%</td></tr>
+      <tr><td>Forecast Accuracy</td><td>Abweichung Forecast vs. tatsächlicher Umsatz</td><td>&lt; 15%</td></tr>
+    </tbody>
+  </table>
+
+  <h3>90-Tage-Maßnahmenplan</h3>
+  <div class="cols">
+    <div class="col-card">
+      <h4>Tage 1–30: Analyse & Fundament</h4>
+      <ul class="checklist">
+        <li>Vollständige Analyse bestehender Kunden-/Partnerstruktur</li>
+        <li>Interviews mit Top-20-Kunden (NPS, Bedarf, Upsell-Potenzial)</li>
+        <li>CRM-Audit: Datenqualität, Pipeline-Realismus</li>
+        <li>Analyse laufender und verlorener Ausschreibungen (letzte 24 Monate)</li>
+        <li>Wettbewerbsanalyse: Preise, Positionierung, Schwachstellen</li>
+        <li>Team-Assessment: Stärken, Lücken, Motivation</li>
+        <li>Rapport mit GF, PE-Vertretern und Produktteam aufbauen</li>
+      </ul>
+    </div>
+    <div class="col-card">
+      <h4>Tage 31–60: Quick Wins</h4>
+      <ul class="checklist">
+        <li>Top-5-Schulträger persönlich kontaktieren (Carrier-Strategie)</li>
+        <li>Ausschreibungsradar live schalten</li>
+        <li>Bid-Management-Prozess dokumentieren und schulen</li>
+        <li>3 Rahmenvertragsanfragen bei Landesstellen einleiten</li>
+        <li>Upgrade-Kampagne für Bestandskunden starten</li>
+        <li>KPI-Dashboard live: wöchentlicher Vertriebsreport</li>
+        <li>1 Referenzprojekt für Digitalpakt 2.0 verankern</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box box-green">
+    <div class="box-title">Tage 61–90: Strukturaufbau</div>
+    Carrier-Abteilung formal etablieren (Stellenbeschreibung, Ziele, Prozesse). Direct-Touch-Einheit mit KAMs besetzen. Erstes Quartalsziel (ARR-Contribution) öffentlich kommunizieren. Partner-Zertifizierungsprogramm launchen. Bid Management für erste 2–3 strategische Ausschreibungen vollständig durchgeführt.
+  </div>
+</div>
+
+<!-- ===== KAPITEL 4 ===== -->
+<div class="chapter" id="k4">
+  <div class="chapter-header">
+    <div class="chapter-num">04</div>
+    <div>
+      <div class="chapter-title">Go-to-Market-Strategie (Marketing)</div>
+      <div class="chapter-intro">Zielgruppen, Buyer Personas, Marketingstrategie, Kanal-Mix und KOL-Aufbau</div>
+    </div>
+  </div>
+
+  <h3>Buyer Personas</h3>
+  <div class="cols-3">
+    <div class="col-card">
+      <h4>Schulleiter/-in</h4>
+      <p><strong>Hauptmotivation:</strong> Unterricht modernisieren, Eltern und Lehrkräfte überzeugen, Verwaltungsaufwand reduzieren.</p>
+      <p><strong>Schmerzpunkte:</strong> Budgetbeschränkung, fehlende IT-Kompetenz im Team, zu komplexe Lösungen.</p>
+      <p><strong>Kaufentscheidung:</strong> Empfehlung durch Kollegen, Einfachheit, Support-Qualität.</p>
+      <p><strong>Botschaft:</strong> "Einfach. Zuverlässig. Von Lehrern empfohlen."</p>
+    </div>
+    <div class="col-card">
+      <h4>IT-Leiter Schulträger</h4>
+      <p><strong>Hauptmotivation:</strong> Skalierbare, standardisierte Lösung für alle Schulen. Wartungsarme Systeme.</p>
+      <p><strong>Schmerzpunkte:</strong> Heterogene IT-Landschaften, Sicherheitsanforderungen, Personalknappheit.</p>
+      <p><strong>Kaufentscheidung:</strong> Technische Spezifikation, Sicherheits-Compliance, Referenzen anderer Schulträger.</p>
+      <p><strong>Botschaft:</strong> "Zentral ausrollen, dezentral verwalten – BSI-konform."</p>
+    </div>
+    <div class="col-card">
+      <h4>Einkauf Behörden</h4>
+      <p><strong>Hauptmotivation:</strong> Compliance, Dokumentation, Rahmenvertrag-Konformität.</p>
+      <p><strong>Schmerzpunkte:</strong> Ausschreibungsaufwand, Nachweis Förderkonformität, politischer Druck.</p>
+      <p><strong>Kaufentscheidung:</strong> Preisblatt im Rahmenvertrag, EVB-IT-Konformität, Referenzen.</p>
+      <p><strong>Botschaft:</strong> "Förderfähig. Ausschreibungskonform. Revisionssicher."</p>
+    </div>
+  </div>
+
+  <h3>Mehrjährige Marketingstrategie</h3>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot orange">1</div>
+      <div class="tl-content">
+        <strong>Phase 1 (Monate 1–3): Positionierungsklarheit</strong>
+        Klares Rebranding der Kommunikation: Heineking Media nicht als "Display-Anbieter", sondern als "EdTech-Softwareplattform". Website, Verkaufsunterlagen, Messeauftritte überarbeiten. Einheitliche Kernbotschaft: "Deutschlands führende Bildungsplattform – softwaregestützt."
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot orange">2</div>
+      <div class="tl-content">
+        <strong>Phase 2 (Monate 4–6): Sichtbarkeit und Community</strong>
+        KOL-Netzwerk aufbauen, Messeauftritte (didacta 2027 vorbereiten, BETT London prüfen), Lehramtsstudierende an Pädagogischen Hochschulen ansprechen, Social Media (LinkedIn für B2B, evtl. Instagram/TikTok für Lehrer-Community).
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot orange">3</div>
+      <div class="tl-content">
+        <strong>Phase 3 (Monate 7–9): Skalierung und Automatisierung</strong>
+        Marketing-Automation (HubSpot/Salesforce-Integration), Lead-Nurturing für Schulträger-Prospects, Content-Marketing (Whitepaper Digitalpakt 2.0, Case Studies), PR-Offensive in Bildungsmedien.
+      </div>
+    </div>
+  </div>
+
+  <h3>Kanal-Mix</h3>
+  <table>
+    <thead><tr><th>Kanal</th><th>Maßnahmen</th><th>Zielgruppe</th><th>Priorität</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Messen</strong></td><td>didacta (DE), BETT London, Learntec</td><td>Schulleitung, Schulträger, Händler</td><td><span class="tag tag-orange">Sehr hoch</span></td></tr>
+      <tr><td><strong>Digitales Marketing</strong></td><td>LinkedIn Ads, Google Search, SEO</td><td>IT-Leiter Schulträger, Einkauf</td><td><span class="tag tag-orange">Sehr hoch</span></td></tr>
+      <tr><td><strong>PR & Fachmedien</strong></td><td>Schule&IT, bildungsklick, c't</td><td>Schulleitung, IT-Verantwortliche</td><td><span class="tag tag-blue">Hoch</span></td></tr>
+      <tr><td><strong>KOL-Netzwerk</strong></td><td>Lehrer-Influencer, Verbände</td><td>Lehrkräfte, Schulleitung</td><td><span class="tag tag-blue">Hoch</span></td></tr>
+      <tr><td><strong>Uni-Partnerschaften</strong></td><td>Lehramts-Curricula, Workshops</td><td>Lehramtsstudierende</td><td><span class="tag tag-blue">Mittel</span></td></tr>
+      <tr><td><strong>Webinare/Events</strong></td><td>Digitalpakt-Workshops für Schulträger</td><td>Schulträger, Behörden</td><td><span class="tag tag-blue">Hoch</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Frühzeitige Marktdurchdringung: Lehramtsstudierende</h3>
+  <p>Ein oft unterschätzter strategischer Hebel: <strong>Lehramtsstudierende</strong> sind die Schulleiter und Bildungsentscheider von morgen. Wer heute an Pädagogischen Hochschulen und Universitäten präsent ist und Studierende als Early Adopter gewinnt, baut einen langfristigen Markenvorteil auf.</p>
+
+  <div class="box box-blue">
+    <div class="box-title">Maßnahmen: Lehramts-Programm</div>
+    <ul>
+      <li><strong>Campus-Partnerschaften:</strong> Kooperationen mit 5–10 Pädagogischen Hochschulen (Demozugang zur Software für Seminare)</li>
+      <li><strong>Thesis-Sponsoring:</strong> Förderung von Abschlussarbeiten zu digitalem Unterricht und EdTech</li>
+      <li><strong>Referent-Präsenz:</strong> CSO oder Marketing-Chef als Gastredner in didaktischen Seminaren</li>
+      <li><strong>Student-Ambassador-Programm:</strong> Ausgewählte Studierende als Markenbotschafter mit kleinem Honorar und Produktzugang</li>
+    </ul>
+  </div>
+
+  <h3>KOL-Netzwerk im Bildungsbereich</h3>
+  <p>Key Opinion Leaders (KOL) im deutschen Bildungsbereich sind eine heterogene Gruppe: Lehrer-Influencer auf Social Media (#Twitterlehrerzimmer, Instagram), Schulleiter mit Vorbildfunktion, Bildungspolitiker, Verbandsvorsitzende (Philologenverband, VBE, GEW-Bildungssektion), Bildungsjournalisten.</p>
+  <p>Aufbau des KOL-Netzwerks: Identifikation von 20–30 relevanten KOLs → persönliche Ansprache durch CSO → Produkttests und Feedback → Referenz-Cases und Testimonials → Einbindung als Berater oder Speaker auf eigenen Events.</p>
+
+  <h3>Marketing-KPIs</h3>
+  <div class="cols">
+    <div class="col-card">
+      <h4>Lead-Generierung</h4>
+      <ul><li>Anzahl MQLs (Marketing Qualified Leads) pro Monat</li><li>Lead-zu-Opportunity-Conversion-Rate</li><li>Kosten pro MQL nach Kanal</li></ul>
+    </div>
+    <div class="col-card">
+      <h4>Brand & Reichweite</h4>
+      <ul><li>Share of Voice in Bildungsmedien</li><li>Website-Traffic (organisch vs. bezahlt)</li><li>LinkedIn Follower / Engagement-Rate</li></ul>
+    </div>
+    <div class="col-card">
+      <h4>ROI & Attribution</h4>
+      <ul><li>Marketing-Attributed Revenue</li><li>Kanal-Attribution (First Touch, Last Touch)</li><li>Event-ROI (Messe: Leads / Kosten)</li></ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== KAPITEL 5 ===== -->
+<div class="chapter" id="k5">
+  <div class="chapter-header">
+    <div class="chapter-num">05</div>
+    <div>
+      <div class="chapter-title">Transformation: Von Hardware zu Software/Plattform</div>
+      <div class="chapter-intro">SaaS-Transformationslogik, Pricing für den öffentlichen Sektor, Produkt-Inkubator und PE-Implikationen</div>
+    </div>
+  </div>
+
+  <h3>Warum Hardware kein USP mehr ist</h3>
+  <p>Die Hardwarekomponente des Digitalen Schwarzen Bretts® und vergleichbarer Produkte ist zunehmend austauschbar. Standardisierte Android-basierte Commercial Displays von Samsung, LG oder Philips bieten vergleichbare Hardware-Qualität zu sinkenden Preisen. <strong>Die Differenzierung liegt in der Software</strong> – in der Nutzeroberfläche, dem Content-Management, den Schnittstellen zu Schulsoftware (Schülerverwaltung, Stundenplan, Mensa), der Zuverlässigkeit und dem Support.</p>
+
+  <div class="box box-orange">
+    <div class="box-title">Das Wettbewerbsproblem in 5 Jahren</div>
+    Wenn Heineking Media weiterhin primär Hardware verkauft, wird der Preisdruck zunehmen, die Margen sinken, und Wettbewerber mit aggressiveren Software-Plattformen werden die bestehende Kundenbasis angreifen. Der Wechsel zu SaaS ist kein "nice to have" – er ist existenziell.
+  </div>
+
+  <h3>SaaS-Transformationslogik: Wo stehen wir, wo wollen wir hin?</h3>
+  <div class="cols">
+    <div class="col-card">
+      <h4>Heute (Hypothese)</h4>
+      <ul>
+        <li>Hardware-Verkauf als Hauptumsatzquelle</li>
+        <li>Software ggf. eingeschlossen oder günstige Add-on-Lizenz</li>
+        <li>Wartungsverträge (jährlich, reaktiv)</li>
+        <li>Einmaliges Upgrade bei Hardware-Wechsel</li>
+      </ul>
+    </div>
+    <div class="col-card">
+      <h4>Zielbild (9 Monate)</h4>
+      <ul>
+        <li>Hardware optional / weiterhin verfügbar</li>
+        <li>Software als eigenständiges Subscription-Produkt</li>
+        <li>Plattform-Lizenz pro Display / Jahr</li>
+        <li>Premium-Tier mit erweiterten Features</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Subscription-Pricing-Modelle für den öffentlichen Sektor</h3>
+  <p>Der öffentliche Sektor hat besondere Anforderungen an Pricing-Modelle: Investitionsbudgets (einmalig) sind leichter freizugeben als Betriebsbudgets (wiederkehrend) – aber das ändert sich durch den Digitalpakt, der explizit Software-Lizenzen fördert.</p>
+
+  <table>
+    <thead><tr><th>Modell</th><th>Beschreibung</th><th>Vorteil öffentl. Sektor</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Jahreslizenz pro Display</strong></td><td>Fixer Preis/Display/Jahr, z.B. 150–300 €</td><td>Einfach budgetierbar, förderfähig</td></tr>
+      <tr><td><strong>Schulträger-Flatrate</strong></td><td>Alle Schulen eines Trägers, Pauschalpreis/Jahr</td><td>Zentrale Beschaffung, Mengenrabatt</td></tr>
+      <tr><td><strong>Freemium + Premium</strong></td><td>Basis kostenlos, Advanced-Features kostenpflichtig</td><td>Low barrier to entry, Upgrade-Pfad</td></tr>
+      <tr><td><strong>Rahmenvertrag-Abonnement</strong></td><td>Preis im Rahmenvertrag, Abruf nach Bedarf</td><td>Ausschreibungsfrei, skalierbar</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5-stufiger Produktinkubator</h3>
+  <p>Um Produktinnovation systematisch zu steuern und Marktfeedback strukturiert in Produktentwicklung zu überführen, wird ein formalisierter Inkubator-Prozess aufgebaut:</p>
+
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot">1</div><div class="tl-content"><strong>Ideation</strong> – Systematische Sammlung von Kundenfeedback (NPS-Befragungen, Sales-Feedback, Support-Tickets). Quartalsweise Ideation-Workshops mit Vertrieb, Marketing und Produktmanagement. Priorisierung nach Market-Potential und Entwicklungsaufwand.</div></div>
+    <div class="tl-item"><div class="tl-dot">2</div><div class="tl-content"><strong>Validierung</strong> – Hypothesentest mit 5–10 Pilotkunden: Zahlen sie dafür? Löst es ihr Problem besser als Status quo? Customer-Development-Interviews, kein Bauchgefühl.</div></div>
+    <div class="tl-item"><div class="tl-dot">3</div><div class="tl-content"><strong>MVP (Minimum Viable Product)</strong> – Entwicklung eines funktionierenden Minimalprodukt in 8–12 Wochen. Ziel: schnell Feedback, nicht perfekt. Pilotkunden erhalten Zugang, geben wöchentliches Feedback.</div></div>
+    <div class="tl-item"><div class="tl-dot">4</div><div class="tl-content"><strong>Rollout</strong> – Strukturierter Launch über Partnernetzwerk und Direct Touch. Vertriebsschulungen, Marketing-Kampagne, Pricing final definiert. Feedback-Loop weiterhin aktiv.</div></div>
+    <div class="tl-item"><div class="tl-dot">5</div><div class="tl-content"><strong>Skalierung</strong> – Integration in Plattform-Architektur, Automatisierung von Onboarding und Support, Skalierung über Rahmenverträge und Distributoren.</div></div>
+  </div>
+
+  <h3>PE-Perspektive: Revenue-Mix-Shift und Multiple-Expansion</h3>
+  <div class="cols">
+    <div class="col-card">
+      <h4>Revenue-Qualität verbessert Bewertung</h4>
+      <p>Ein Euro ARR (Annual Recurring Revenue) wird von PE-Investoren typischerweise mit dem 5–8-fachen bewertet. Ein Euro Projektumsatz mit dem 1–2-fachen. Die Transformation von 10% auf 40% wiederkehrendem Umsatz steigert den Unternehmenswert strukturell – unabhängig vom Gesamtumsatz.</p>
+    </div>
+    <div class="col-card">
+      <h4>Churn als kritische Kennzahl</h4>
+      <p>Niedrige Churn-Raten (&lt;5% jährlich) sind Voraussetzung für Multiple-Expansion. Im öffentlichen Sektor sind Churns strukturell gering – Schule wechselt nicht einfach den Anbieter. Dieses Argument gehört in jedes PE-Gespräch.</p>
+    </div>
+  </div>
+
+  <div class="box box-green">
+    <div class="box-title">Rechenbeispiel Multiple-Expansion</div>
+    Annahme: Heineking Media hat heute 10 Mio. € Umsatz, davon 1 Mio. € ARR. Bei 1,5× Umsatz-Multiple = 15 Mio. Unternehmenswert.<br><br>
+    Nach 9 Monaten: 11 Mio. € Umsatz, davon 4 Mio. € ARR. Bei 4× ARR-Multiple für den Software-Anteil und 1,5× für Hardware-Anteil → signifikante Multiple-Expansion. Exakter Wert hängt von Gesamtstruktur ab – aber die Richtung ist klar und mathematisch belastbar.
+  </div>
+</div>
+
+<!-- ===== KAPITEL 6 ===== -->
+<div class="chapter" id="k6">
+  <div class="chapter-header">
+    <div class="chapter-num">06</div>
+    <div>
+      <div class="chapter-title">Organisation & Führung</div>
+      <div class="chapter-intro">Ist-Zustand, Zielstruktur, Rekrutierung, Führungsansatz und 30/60/90-Tage-Onboarding</div>
+    </div>
+  </div>
+
+  <h3>Ist-Zustand: Team und Struktur</h3>
+  <p>Laut Stellenbeschreibung umfasst der zu führende Bereich ca. <strong>13 Mitarbeitende</strong> in den Funktionen Vertrieb, Marketing und Produktmanagement. Die genaue Anzahl der Direct Reports ist vorab zu klären – eine der ersten Fragen im Gespräch.</p>
+
+  <div class="box box-blue">
+    <div class="box-title">Offene Fragen zum Ist-Zustand (im Gespräch klären)</div>
+    <ul>
+      <li>Wie viele der 13 MA sind Direct Reports vs. indirekt geführt?</li>
+      <li>Gibt es bereits eine Carrier- oder Schulträger-Vertriebsfunktion?</li>
+      <li>Wie ist das CRM-System aufgestellt (welches System, Datenqualität)?</li>
+      <li>Welche Vertriebsziele bestehen aktuell, und wie wird Performance gemessen?</li>
+      <li>Welche offenen Stellen gibt es bereits?</li>
+    </ul>
+  </div>
+
+  <h3>Zielstruktur nach 9 Monaten</h3>
+  <div class="cols">
+    <div class="col-card">
+      <h4>Carrier-Abteilung (neu)</h4>
+      <p>Fokus: Schulträger, Landesbeschaffungsstellen, Rahmenverträge. 2–3 MA spezialisiert auf Behördenvertrieb und Ausschreibungsmanagement.</p>
+    </div>
+    <div class="col-card">
+      <h4>Direct Touch (neu/ausgebaut)</h4>
+      <p>Fokus: Key Accounts, Universitäten, Konzerne. 2–3 KAMs mit starker Verhandlungs- und Beziehungskompetenz.</p>
+    </div>
+    <div class="col-card">
+      <h4>Business Development</h4>
+      <p>Transformation des bestehenden BD-Teams: von reaktiv zu proaktiv, neue Segmente erschließen, Partnerkanal entwickeln.</p>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="col-card">
+      <h4>Marketing (aufgewertet)</h4>
+      <p>Eigenständige Marketing-Funktion mit klarer Verantwortung für MQL-Generierung, Brand und Events. 1 Marketing-Manager + ggf. externe Agentur.</p>
+    </div>
+    <div class="col-card">
+      <h4>Produktmanagement</h4>
+      <p>Enger Feedback-Loop mit Vertrieb und Kunden. Inkubator-Prozess koordinieren, Marktanforderungen in Product Roadmap übersetzen.</p>
+    </div>
+  </div>
+
+  <h3>Führungsansatz</h3>
+  <p>Als sichtbare Führungspersönlichkeit – das ist eine explizite Anforderung der Stellenbeschreibung – sind drei Prinzipien leitend:</p>
+
+  <table>
+    <thead><tr><th>Prinzip</th><th>Was es bedeutet</th><th>Wie es gelebt wird</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Partizipativ</strong></td><td>Das Team bringt Ideen ein, Entscheidungen werden transparent erklärt</td><td>Wöchentliche Team-Meetings, offene Tür, Feedback-Kultur</td></tr>
+      <tr><td><strong>KPI-getrieben</strong></td><td>Ziele sind messbar, Fortschritt ist sichtbar, kein Bauchgefühl</td><td>Dashboard, monatliche Reviews, klare Zielvereinbarungen</td></tr>
+      <tr><td><strong>Sichtbar</strong></td><td>CSO ist extern präsent: Messen, Kunden, Medien</td><td>Persönliche Top-Account-Beziehungen, Gastbeiträge, Events</td></tr>
+    </tbody>
+  </table>
+
+  <h3>30/60/90-Tage-Onboarding-Plan</h3>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot">30</div>
+      <div class="tl-content">
+        <strong>Tage 1–30: Verstehen, Beziehungen aufbauen, zuhören</strong>
+        Vollständige Einarbeitung in Produkte, Kunden, Prozesse. Alle Direct Reports kennenlernen (1:1-Gespräche). Top-20-Kunden kontaktieren. GF und PE-Vertreter eng einbinden. Kein Aktionismus – Glaubwürdigkeit durch Analyse.
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">60</div>
+      <div class="tl-content">
+        <strong>Tage 31–60: Erste Impulse, Quick Wins sichtbar machen</strong>
+        Vertriebsstrategie-Papier vorlegen. Erste Carrier-Kontakte aktiv. Bid-Management-Prozess live. KPI-Dashboard eingeführt. Upgrade-Kampagne startet. Das Team erlebt: Es passiert etwas.
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">90</div>
+      <div class="tl-content">
+        <strong>Tage 61–90: Strukturen etablieren, Momentum aufbauen</strong>
+        Carrier-Abteilung formal etabliert. Erste Rahmenvertragsanfragen eingereicht. ARR-Pipeline dokumentiert und reportet. Erstes Quartalsziel communiziert und Accountability-Rahmen klar. Team weiß: Wohin gehen wir, wie messen wir Erfolg.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== KAPITEL 7 ===== -->
+<div class="chapter" id="k7">
+  <div class="chapter-header">
+    <div class="chapter-num">07</div>
+    <div>
+      <div class="chapter-title">PE-Value-Creation-Plan</div>
+      <div class="chapter-intro">ARR-Aufbau, EBITDA-Hebel, Multiple-Expansion und Exit-Vorbereitung</div>
+    </div>
+  </div>
+
+  <h3>Überblick: Werthebel in 9 Monaten</h3>
+  <p>Für einen PE-Investor sind in einem 9-Monats-Interim-Mandat drei Dinge relevant: Was verbessert sich an der <strong>Revenue-Qualität</strong>? Was passiert mit dem <strong>EBITDA</strong>? Und welche <strong>Strukturen</strong> werden geschaffen, die beim Exit einen höheren Multiple rechtfertigen?</p>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-value" style="color:var(--accent)">ARR</div><div class="stat-label">Wiederkehrende Umsätze aufbauen</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:var(--accent)">EBITDA</div><div class="stat-label">Effizienz steigern ohne Kopfkosten</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:var(--accent)">Multiple</div><div class="stat-label">SaaS-Bewertung durch Transformation</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:var(--accent)">Exit</div><div class="stat-label">Strukturen für Due Diligence</div></div>
+  </div>
+
+  <h3>ARR/MRR-Aufbau: Konkrete Maßnahmen</h3>
+  <table>
+    <thead><tr><th>Maßnahme</th><th>ARR-Beitrag (Schätzung)</th><th>Zeitraum</th></tr></thead>
+    <tbody>
+      <tr><td>Software-Upgrade-Kampagne Bestandskunden (5% Conversion bei 22.000, Ø 200 €/Jahr)</td><td>~220.000 € ARR</td><td>Monate 2–5</td></tr>
+      <tr><td>3 neue Schulträger-Rahmenverträge (Ø 50 Schulen × 150 €/Display × 2 Displays)</td><td>~45.000 € ARR</td><td>Monate 3–7</td></tr>
+      <tr><td>Direktvertrieb Universitäten (5 Universitäten × 30 Displays × 250 €)</td><td>~37.500 € ARR</td><td>Monate 4–8</td></tr>
+      <tr><td>Premium-Tier für Bestandskunden (2% Upsell, Ø 500 € Aufpreis/Jahr)</td><td>~220.000 € ARR</td><td>Monate 3–9</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box box-blue">
+    <div class="box-title">Wichtiger Hinweis zur Schätzlogik</div>
+    Diese Zahlen sind Illustrationen einer Größenordnung. Die tatsächlichen Ziele werden in den ersten 30 Tagen auf Basis der echten Kundendaten kalibriert. Der Punkt: ARR-Wachstum in signifikantem Umfang ist innerhalb von 9 Monaten machbar – wenn die richtigen Strukturen stehen.
+  </div>
+
+  <h3>EBITDA-Hebel: Effizienz ohne proportionales Kostenwachstum</h3>
+  <ul>
+    <li><strong>Channel-Effizienz:</strong> Schulträger-Rahmenverträge erschließen 50–300 Schulen pro Vertriebsakt – drastisch besserer Umsatz je Vertriebsmitarbeiter</li>
+    <li><strong>Bid-Management-ROI:</strong> Systematisches Bid Management erhöht die Win Rate bei Ausschreibungen von geschätzten 20% auf 35%+ – mehr Umsatz ohne mehr Sales-Köpfe</li>
+    <li><strong>Software-Margen:</strong> Software-Lizenzen haben typischerweise 70–85% Bruttomarge vs. 30–40% bei Hardware – jeder Euro SaaS-Umsatz verbessert das EBITDA überproportional</li>
+    <li><strong>Automatisierung Onboarding:</strong> Skalierung des Kundenstamms ohne lineares Wachstum im Support-Team durch Self-Service-Onboarding und FAQ-Ressourcen</li>
+  </ul>
+
+  <h3>Multiple-Expansion: Argumentation für die PE-Firma</h3>
+  <div class="box box-green">
+    <div class="box-title">Die Kernlogik</div>
+    Hardware-Anbieter werden an Umsatz-Multiples bewertet (1–2×). SaaS-Anbieter an ARR-Multiples (4–10×, abhängig von Wachstum und Churn). Ein EdTech-Unternehmen mit dominanter Marktstellung in Deutschland, 22.000 öffentlichen Kunden, niedrigem Churn (strukturell, weil öffentliche Kunden nicht einfach wechseln) und wachsendem ARR-Anteil kann bei einem Exit als Hybrid-Modell signifikant höher bewertet werden. Ziel: Kein reiner Hardware-Multiple mehr – sondern Argumentationsbasis für SaaS-ähnliche Bewertung.
+  </div>
+
+  <h3>Exit-Vorbereitung: Relevante Kennzahlen und Strukturen</h3>
+  <table>
+    <thead><tr><th>Kennzahl / Struktur</th><th>Relevanz für Exit</th></tr></thead>
+    <tbody>
+      <tr><td>ARR und MRR (monatlich dokumentiert)</td><td>Primäre Bewertungsbasis für SaaS-Component</td></tr>
+      <tr><td>Net Revenue Retention (NRR)</td><td>Zeigt Expansionspotenzial im Bestandskundenbestand</td></tr>
+      <tr><td>Churn Rate (logo und revenue)</td><td>Belegt Kundenloyalität und Produktqualität</td></tr>
+      <tr><td>Customer Lifetime Value (LTV)</td><td>Zeigt langfristigen Kundenwert</td></tr>
+      <tr><td>Vertriebsprozess-Dokumentation</td><td>Zeigt Skalierbarkeit unabhängig von Schlüsselpersonen</td></tr>
+      <tr><td>Rahmenverträge und Laufzeiten</td><td>Secured Revenue – wertvoller als Spot-Umsatz</td></tr>
+      <tr><td>Produktroadmap und IP</td><td>Wachstumsstory für zukünftige Käufer</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ===== KAPITEL 8 ===== -->
+<div class="chapter" id="k8">
+  <div class="chapter-header">
+    <div class="chapter-num">08</div>
+    <div>
+      <div class="chapter-title">Eigene Qualifikation & Passung</div>
+      <div class="chapter-intro">Anforderungs-Mapping, Stärken, kritische Fragen und Antwortstrategien</div>
+    </div>
+  </div>
+
+  <h3>Anforderungs-Mapping: Stellenbeschreibung → Eigene Erfahrung</h3>
+  <table>
+    <thead><tr><th>Anforderung (Stellenbeschreibung)</th><th>Eigene Erfahrung / Referenz</th><th>Gesprächsstrategie</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Studium BWL / Wirtschaft</td>
+        <td>Studienabschluss vorhanden</td>
+        <td>Kurz bestätigen, Gewicht auf praktische Erfahrung legen</td>
+      </tr>
+      <tr>
+        <td>Erfahrung AV-Technik, Software/Lizenz, Bildungssektor</td>
+        <td>Erfahrung in komplexen B2B-Vertriebsumgebungen, digitale Infrastruktur</td>
+        <td>Konkrete Projekte nennen, Parallelen zu Heineking-Markt ziehen</td>
+      </tr>
+      <tr>
+        <td>Führungserfahrung interdisziplinäre Teams</td>
+        <td>Führung von Vertrieb, Marketing, PM in verschiedenen Rollen</td>
+        <td>Teamgröße, Ergebnisse, Führungsphilosophie darlegen</td>
+      </tr>
+      <tr>
+        <td>Ausschreibungsprozesse, Beschaffungskette Schulbereich</td>
+        <td>Bid Management aufgebaut und professionalisiert</td>
+        <td>Prozess beschreiben: von Radar bis Gewinn/Verlustanalyse</td>
+      </tr>
+      <tr>
+        <td>Software-Affinität, Plattformlösungen</td>
+        <td>Technische Software-Kenntnisse (LMC, ETC One, Coding-Affinität)</td>
+        <td>Konkrete Software-Beispiele: Rollout-Projekte, Protokoll-Entwicklung</td>
+      </tr>
+      <tr>
+        <td>Aufbau Vertriebs- und GTM-Strategien</td>
+        <td>All-IP-Strategie entwickelt und umgesetzt; Direct-Touch-Einheit aufgebaut</td>
+        <td>Strukturen beschreiben: was gebaut, wie skaliert, welche Ergebnisse</td>
+      </tr>
+      <tr>
+        <td>Kommunikations- und Verhandlungsstärke</td>
+        <td>Referenzverhandlungen bei DTAG / E-Plus-Umfeld</td>
+        <td>Im Gespräch selbst ausstrahlen: Souveränität, Klarheit, Überzeugungskraft</td>
+      </tr>
+      <tr>
+        <td>Kundenorientierung, Marktfeedback in Produkt</td>
+        <td>Software-Weiterentwicklungen auf Basis Vertriebsfeedback initiiert</td>
+        <td>Kundenfeedback-Beispiel nennen, das direkt in Produktänderung mündete</td>
+      </tr>
+      <tr>
+        <td>Strukturierte Arbeitsweise, KPI-Entwicklung</td>
+        <td>KPI-getriebener Ansatz, CRM-Affinität, analytischer Hintergrund (VWL/Mathematik)</td>
+        <td>KPI-Framework skizzieren: was messen, wie entscheiden</td>
+      </tr>
+      <tr>
+        <td>Eigeninitiative, Durchsetzungsvermögen, Führungspersönlichkeit</td>
+        <td>Muss im Gespräch selbst ausgestrahlt werden – kein Selbstlob</td>
+        <td>Haltung, Tempo, Entschlossenheit im Gespräch demonstrieren</td>
+      </tr>
+      <tr>
+        <td>Sehr gute Deutsch- und Englischkenntnisse</td>
+        <td>Deutsch: Muttersprache. Englisch: Business-level (int. Partner, ggf. Switch im Gespräch)</td>
+        <td>Englisch proaktiv anbieten bei internationalem Kontext (Sony, BP, London)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Stärken, die im Gespräch besonders hervorgehoben werden sollten</h3>
+  <div class="cols">
+    <div class="col-card">
+      <h4>Bid Management als Differenziator</h4>
+      <p>Der Aufbau eines professionellen Bid-Management-Prozesses ist eine seltene Kompetenz im Mittelstand. Die meisten CSO-Kandidaten haben Vertriebserfahrung – aber nicht die spezifische Erfahrung, wie man im öffentlichen Beschaffungsmarkt systematisch gewinnt.</p>
+    </div>
+    <div class="col-card">
+      <h4>Direct Touch + Carrier = Skalierung</h4>
+      <p>Die Kombination aus direktem Kundenzugang (Direct Touch) und Multiplikatoren-Logik (Carrier/Schulträger) ist die richtige Architektur für Heineking. Diese Struktur wurde bereits erfolgreich aufgebaut – das ist eine direkt übertragbare Blaupause.</p>
+    </div>
+    <div class="col-card">
+      <h4>Software-Affinität + Vertrieb</h4>
+      <p>Viele Vertriebler verstehen Software nicht tief. Viele Produktmanager verstehen Vertrieb nicht. Die Kombination ist selten und wertvoll – besonders für die Transformation, die Heineking Media braucht.</p>
+    </div>
+    <div class="col-card">
+      <h4>PE-Sprache sprechen</h4>
+      <p>ARR, Churn, LTV, Multiple-Expansion – diese Begriffe müssen nicht erklärt werden. Wer in PE-Gesprächen direkt in dieser Sprache kommuniziert, schafft sofort Vertrauen und Glaubwürdigkeit auf Investorenebene.</p>
+    </div>
+  </div>
+
+  <h3>Mögliche kritische Fragen und empfohlene Antwortstrategien</h3>
+
+  <div class="box box-orange">
+    <div class="box-title">Frage: Sie kommen nicht aus dem Bildungssektor. Warum sollten wir Ihnen diesen Job geben?</div>
+    <strong>Strategie:</strong> Offensiv umkehren. "Bildungssektor-Insider haben Heineking Media bislang nicht zur SaaS-Plattform transformiert. Die Transformation braucht jemanden, der komplexe B2B-Märkte mit öffentlichen Beschaffungsprozessen kennt, Bid Management aufgebaut hat und gleichzeitig Software-Plattform-Denken mitbringt. Das ist meine Stärke." Danach: 1–2 konkrete Analogien aus eigenem Werdegang nennen (z.B. All-IP: komplexe Infrastruktur-Migration mit öffentlichen Trägern).
+  </div>
+
+  <div class="box box-orange">
+    <div class="box-title">Frage: Wie schnell können Sie wirklich ARR aufbauen?</div>
+    <strong>Strategie:</strong> Konkret und ehrlich antworten. "In den ersten 30 Tagen analysiere ich den genauen Status quo. Auf Basis realer Kundendaten kalkuliere ich dann realistische Zielkorridore. Was ich Ihnen heute sagen kann: Die Upgrade-Basis von 22.000 Kunden ist ein außergewöhnlicher Ausgangspunkt. 5% Conversion zu Software-Subscriptions in 6 Monaten sind erreichbar – das sind 1.100 neue Subscriptions. Bei 200 € ARR pro Subscription: 220.000 € neuem ARR allein aus dieser Maßnahme."
+  </div>
+
+  <div class="box box-orange">
+    <div class="box-title">Frage: Nur 9 Monate – wie stellen Sie Kontinuität sicher?</div>
+    <strong>Strategie:</strong> "Interim bedeutet für mich: ich baue so, dass es ohne mich weiterläuft. Strukturen, Prozesse, KPI-Rahmen und Dokumentation werden so angelegt, dass der Nachfolger (intern oder extern) sofort anknüpfen kann. Das ist kein Selbstläufer, sondern eine bewusste Aufgabe."
+  </div>
+
+  <div class="box box-orange">
+    <div class="box-title">Frage: Was würden Sie anders machen als Ihr Vorgänger?</div>
+    <strong>Strategie:</strong> Vorsichtig formulieren (ohne den Vorgänger zu kennen). "Ich würde zunächst verstehen, was gut funktioniert hat – und diese Stärken skalieren. Was ich als strukturelle Ergänzung einbringe: Bid Management, Carrier-Architektur und die konsequente ARR-Orientierung. Das ist keine Kritik am Bisherigen – es ist die Antwort auf eine veränderte Marktlage."
+  </div>
+
+  <h3>Bereiche, die im Gespräch aktiv ausgestrahlt werden müssen</h3>
+  <ul class="checklist">
+    <li><strong>Entschlossenheit:</strong> Keine langen Konjunktive. Klare Aussagen: "Das mache ich so."</li>
+    <li><strong>Zahlenorientierung:</strong> Immer mit Metriken arbeiten. Nie nur qualitativ antworten.</li>
+    <li><strong>PE-Verständnis:</strong> ARR, Multiple, Exit – diese Begriffe in eigener Initiative verwenden.</li>
+    <li><strong>Führungspräsenz:</strong> Ruhig, strukturiert, zuversichtlich. Nicht verkaufen – überzeugen.</li>
+    <li><strong>Marktkenntnis:</strong> Digitalpakt 2.0, Schulträger-Logik, Ausschreibungsprozesse – signalisieren, dass das bekannte Terrain ist.</li>
+    <li><strong>Englisch bereithalten:</strong> Bei internationalem Kontext (Sony, internationale Partner) proaktiv auf Englisch wechseln können.</li>
+  </ul>
+</div>
+
+</div>
+
+<div class="doc-footer">
+  Vertraulich · Erstellt zur persönlichen Vorbereitung · Heineking Media GmbH · CSO EdTech · April 2026
+</div>
+
+</body>
+</html>
